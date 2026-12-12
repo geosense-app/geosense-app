@@ -1,0 +1,117 @@
+{
+  "$comment": "Teks panduan diadaptasi dari sumber resmi; lihat field sumber di tiap skenario.",
+  "skenario": [
+    {
+      "id": "gempa-rumah",
+      "judul": "Gempa: Di Rumah / Kamar",
+      "badge": "BNPB",
+      "langkah": [
+        {
+          "urutan": 1,
+          "judul": "Lindungi diri di dalam rumah",
+          "teks": "Getaran akan terasa beberapa saat. Masuklah ke bawah meja untuk melindungi tubuh dari jatuhan benda-benda."
+        },
+        {
+          "urutan": 2,
+          "judul": "Matikan kompor segera",
+          "teks": "Jika sedang menyalakan kompor, maka matikan segera untuk mencegah terjadinya kebakaran."
+        },
+        {
+          "urutan": 3,
+          "judul": "Keluar ke tempat lapang",
+          "teks": "Jika gempa mereda, keluarlah dan cari tempat lapang."
+        }
+      ],
+      "sumber": {
+        "nama": "Diadaptasi dari: Buku Saku Tanggap Tangkas Tangguh Menghadapi Bencana, BNPB",
+        "url": "https://bnpb.go.id/storage/app/media/uploads/migration/pubs/478.pdf",
+        "tanggalAkses": "2026-12-12"
+      },
+      "terakhirDitinjau": "tidak dicantumkan"
+    },
+    {
+      "id": "gempa-kampus-gedung",
+      "judul": "Gempa: Di Kampus / Gedung",
+      "badge": "BNPB",
+      "langkah": [
+        {
+          "urutan": 1,
+          "judul": "Lindungi diri di dalam dan luar kampus/gedung",
+          "teks": "Berlindunglah di bawah kolong meja, jika gempa mereda keluarlah berurutan carilah tempat lapang. Ikuti semua petunjuk dari petugas atau satpam."
+        },
+        {
+          "urutan": 2,
+          "judul": "Tetap tenang",
+          "teks": "Tetap tenang dan jangan menyebabkan kepanikan."
+        },
+        {
+          "urutan": 3,
+          "judul": "Ikuti petunjuk petugas",
+          "teks": "Ikuti semua petunjuk dari petugas atau satpam."
+        }
+      ],
+      "sumber": {
+        "nama": "Diadaptasi dari: Buku Saku Tanggap Tangkas Tangguh Menghadapi Bencana, BNPB",
+        "url": "https://bnpb.go.id/storage/app/media/uploads/migration/pubs/478.pdf",
+        "tanggalAkses": "2026-12-12"
+      },
+      "terakhirDitinjau": "tidak dicantumkan"
+    },
+    {
+      "id": "erupsi-gunung-api",
+      "judul": "Erupsi Gunung Api",
+      "badge": "BNPB",
+      "langkah": [
+        {
+          "urutan": 1,
+          "judul": "Patuhi Zona Bahaya",
+          "teks": "Segera menjauh dari radius Kawasan Rawan Bencana (KRB) yang ditetapkan dan hindari aliran sungai berhulu di puncak gunung untuk mengantisipasi lahar hujan."
+        },
+        {
+          "urutan": 2,
+          "judul": "Cari tempat terbuka",
+          "teks": "Cari tempat terbuka, jangan memakai lensa kontak, dan gunakan pakaian yang melindungi tubuh."
+        },
+        {
+          "urutan": 3,
+          "judul": "Pakai masker atau kain",
+          "teks": "Pakai masker atau kain untuk menutup mulut dan hidung."
+        }
+      ],
+      "sumber": {
+        "nama": "Diadaptasi dari: Buku Saku Tanggap Tangkas Tangguh Menghadapi Bencana, BNPB",
+        "url": "https://bnpb.go.id/storage/app/media/uploads/migration/pubs/478.pdf",
+        "tanggalAkses": "2026-12-12"
+      },
+      "terakhirDitinjau": "tidak dicantumkan"
+    },
+    {
+      "id": "tanah-longsor",
+      "judul": "Tanah Longsor: Pencegahan",
+      "badge": "BNPB",
+      "langkah": [
+        {
+          "urutan": 1,
+          "judul": "Hindari Pemukiman Berisiko",
+          "teks": "Hindarkan daerah rawan bencana untuk pembangunan pemukiman dan fasilitas utama lainnya"
+        },
+        {
+          "urutan": 2,
+          "judul": "Tanam tanaman akar kuat",
+          "teks": "Menanami kawasan yang gersang dengan tanaman yang memiliki akar kuat, banyak dan dalam seperti nangka, durian, pete, kaliandra dan sebagainya."
+        },
+        {
+          "urutan": 3,
+          "judul": "Waspada saat hujan tinggi",
+          "teks": "Waspada ketika curah hujan tinggi."
+        }
+      ],
+      "sumber": {
+        "nama": "Diadaptasi dari: Buku Saku Tanggap Tangkas Tangguh Menghadapi Bencana, BNPB",
+        "url": "https://bnpb.go.id/storage/app/media/uploads/migration/pubs/478.pdf",
+        "tanggalAkses": "2026-12-12"
+      },
+      "terakhirDitinjau": "tidak dicantumkan"
+    }
+  ]
+}

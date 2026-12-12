@@ -1,0 +1,22 @@
+# Environment secrets
+.env
+.env.*
+!.env.example
+
+# Flutter and Dart generated files
+.dart_tool/
+.packages
+.flutter-plugins
+.flutter-plugins-dependencies
+build/
+
+# IDE files
+.idea/
+*.iml
+
+# Android local files
+android/local.properties
+android/.gradle/
+
+# Widget Preview
+.widget_preview/

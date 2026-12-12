@@ -1,0 +1,36 @@
+{
+  "faktor": [
+    {
+      "judul": "Zona gerakan tanah (MAGMA)",
+      "nilai": "Menengah–Tinggi • Lembang",
+      "sumber": "MAGMA Indonesia, PVMBG",
+      "waktu_pembaruan": "08 Des 2026, 09.30 WIB",
+      "keterangan": "Klasifikasi zona pada data simulasi.",
+      "icon": "landslide"
+    },
+    {
+      "judul": "Gempa terkini",
+      "nilai": "M 4,8 • kedalaman 12 km",
+      "sumber": "Data simulasi gempa",
+      "waktu_pembaruan": "08 Des 2026, 09.18 WIB",
+      "keterangan": "Contoh informasi gempa untuk tampilan aplikasi.",
+      "icon": "earthquake"
+    },
+    {
+      "judul": "Kemiringan lereng",
+      "nilai": "28°",
+      "sumber": "Data simulasi DEM & DAS",
+      "waktu_pembaruan": "08 Des 2026, 08.00 WIB",
+      "keterangan": "Contoh nilai kemiringan dari data topografi.",
+      "icon": "slope"
+    },
+    {
+      "judul": "Curah hujan",
+      "nilai": "20 mm/jam",
+      "sumber": "Data simulasi curah hujan",
+      "waktu_pembaruan": "08 Des 2026, 09.00 WIB",
+      "keterangan": "Nilai contoh; tidak digunakan untuk menghitung status gabungan.",
+      "icon": "rain"
+    }
+  ]
+}
