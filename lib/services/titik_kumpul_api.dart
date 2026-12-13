@@ -3,15 +3,16 @@ import 'dart:convert';
 import 'package:http/http.dart' as http;
 
 import '../models/titik_kumpul.dart';
-import 'korelasi_api.dart';
+import '../config/api_config.dart';
 
 // Fetches assembly points from the NestJS proxy without guessing local data.
 class TitikKumpulApi {
   TitikKumpulApi({
     http.Client? client,
-    this.baseUrl = apiBaseUrl,
+    String? baseUrl,
   })  : _client = client ?? http.Client(),
-        _ownsClient = client == null;
+        _ownsClient = client == null,
+        baseUrl = baseUrl ?? ApiConfig.baseUrl;
 
   final http.Client _client;
   final bool _ownsClient;

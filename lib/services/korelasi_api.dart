@@ -2,16 +2,13 @@ import 'dart:convert';
 
 import 'package:http/http.dart' as http;
 
+import '../config/api_config.dart';
 import '../models/korelasi_response.dart';
 
-const String apiBaseUrl = String.fromEnvironment(
-  'API_BASE_URL',
-  defaultValue: 'http://localhost:3000',
-);
-
 class KorelasiApi {
-  KorelasiApi({http.Client? client, this._baseUrl = apiBaseUrl})
+  KorelasiApi({http.Client? client, String? baseUrl})
     : _client = client ?? http.Client(),
+      _baseUrl = baseUrl ?? ApiConfig.baseUrl,
       _ownsClient = client == null;
 
   final http.Client _client;

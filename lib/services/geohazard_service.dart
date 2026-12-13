@@ -42,7 +42,7 @@ class GeohazardService {
     }
     _lastCall = DateTime.now();
 
-    final uri = Uri.http(ApiConfig.host, '/geohazard/nearby', {
+    final uri = ApiConfig.uri('/geohazard/nearby', {
       'lat': pos.latitude.toStringAsFixed(6),
       'lng': pos.longitude.toStringAsFixed(6),
     });

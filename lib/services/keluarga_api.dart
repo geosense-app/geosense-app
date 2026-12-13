@@ -3,17 +3,15 @@ import 'dart:convert';
 
 import 'package:http/http.dart' as http;
 
-const String keluargaApiBaseUrl = String.fromEnvironment(
-  'API_BASE_URL',
-  defaultValue: 'http://localhost:3000',
-);
+import '../config/api_config.dart';
 
 class KeluargaApi {
   KeluargaApi({
     http.Client? client,
-    this._baseUrl = keluargaApiBaseUrl,
+    String? baseUrl,
   }) : _client = client ?? http.Client(),
-       _ownsClient = client == null;
+       _ownsClient = client == null,
+       _baseUrl = baseUrl ?? ApiConfig.baseUrl;
 
   final http.Client _client;
   final bool _ownsClient;

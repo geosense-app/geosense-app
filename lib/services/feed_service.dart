@@ -25,7 +25,7 @@ class FeedService {
     required FeedCategory category,
     required int page,
   }) async {
-    final uri = Uri.http(ApiConfig.host, '/geohazard/feed', {
+    final uri = ApiConfig.uri('/geohazard/feed', {
       'date': _formatDate(date),
       'category': category.apiValue,
       'page': page.toString(),

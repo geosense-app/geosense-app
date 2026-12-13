@@ -2,6 +2,7 @@
 import 'package:flutter/widgets.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'config/api_config.dart';
 import 'navigation/alert_navigator.dart';
 import 'navigation/main_shell.dart';
 import 'services/background_monitor.dart';
@@ -9,6 +10,7 @@ import 'services/hazard_notifier.dart';
 import 'state/hazard_monitor.dart';
 import 'state/offline_mode.dart';
 
+import 'screens/splash_screen.dart';
 import 'services/korelasi_api.dart';
 import 'services/location_service.dart';
 import 'services/panduan_repository.dart';
@@ -17,6 +19,8 @@ import 'services/titik_pantau_storage.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+
+  await ApiConfig.ensureLoaded(); // baca alamat backend dari .env
 
   await OfflineMode.instance.initialize();
 
@@ -119,12 +123,15 @@ class _GeoSenseAppState extends State<GeoSenseApp>
         fontFamily: 'Inter',
         visualDensity: VisualDensity.adaptivePlatformDensity,
       ),
-      home: MainShell(
-        api: widget.api,
-        panduanRepository: widget.panduanRepository,
-        titikKumpulApi: widget.titikKumpulApi,
-        locationService: widget.locationService,
-        titikPantauStorage: widget.titikPantauStorage,
+      home: GeoSenseSplashScreen(
+        // Setelah splash -> MainShell, dengan Radar sebagai halaman awal.
+        homeBuilder: (BuildContext context) => MainShell(
+          api: widget.api,
+          panduanRepository: widget.panduanRepository,
+          titikKumpulApi: widget.titikKumpulApi,
+          locationService: widget.locationService,
+          titikPantauStorage: widget.titikPantauStorage,
+        ),
       ),
     );
   }

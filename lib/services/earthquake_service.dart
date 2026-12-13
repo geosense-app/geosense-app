@@ -75,7 +75,7 @@ class EarthquakeService {
     required String search,
     required int page,
   }) async {
-    final uri = Uri.http(ApiConfig.host, '/geohazard/earthquake/filter', {
+    final uri = ApiConfig.uri('/geohazard/earthquake/filter', {
       'start_date': '2026-01-02',
       'end_date': _formatDate(end),
       'search': search,

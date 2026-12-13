@@ -3,6 +3,7 @@ import 'dart:ui';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter_background_service/flutter_background_service.dart';
+import 'package:geosense_korelasi/config/api_config.dart';
 import 'package:geosense_korelasi/services/geohazard_service.dart';
 import 'package:geosense_korelasi/services/hazard_notifier.dart';
 import 'package:geosense_korelasi/services/hazard_seen_store.dart';
@@ -80,6 +81,7 @@ class BackgroundMonitor {
 @pragma('vm:entry-point')
 Future<void> hazardServiceOnStart(ServiceInstance service) async {
   DartPluginRegistrant.ensureInitialized();
+  await ApiConfig.ensureLoaded(); // isolate ini punya dotenv sendiri
   await HazardNotifier.instance.init();
 
   var uiForeground = false;
