@@ -1,25 +1,51 @@
+
+import 'package:flutter/widgets.dart';
 import 'package:material_ui/material_ui.dart';
 
-import 'app_shell.dart';
+import 'navigation/alert_navigator.dart';
+import 'navigation/main_shell.dart';
+import 'services/background_monitor.dart';
+import 'services/hazard_notifier.dart';
+import 'state/hazard_monitor.dart';
+import 'state/offline_mode.dart';
+
 import 'services/korelasi_api.dart';
 import 'services/location_service.dart';
 import 'services/panduan_repository.dart';
 import 'services/titik_kumpul_api.dart';
 import 'services/titik_pantau_storage.dart';
 
-void main() {
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+
+  await OfflineMode.instance.initialize();
+
+  final monitor = HazardMonitor.instance;
+  await monitor.restoreOfflineData();
+  monitor.onAutoOpen = AlertNavigator.open;
+
+  await HazardNotifier.instance.init(
+    onTap: (_) => monitor.requestOpen(),
+  );
+
+  await BackgroundMonitor.configure();
+
+  if (await HazardNotifier.instance.launchedFromAlert()) {
+    monitor.requestOpen();
+  }
+
   runApp(const GeoSenseApp());
 }
 
-class GeoSenseApp extends StatelessWidget {
+class GeoSenseApp extends StatefulWidget {
   const GeoSenseApp({
-    Key? key,
+    super.key,
     this.api,
     this.panduanRepository,
     this.titikKumpulApi,
     this.locationService,
     this.titikPantauStorage,
-  }) : super(key: key);
+  });
 
   final KorelasiApi? api;
   final PanduanRepository? panduanRepository;
@@ -28,8 +54,59 @@ class GeoSenseApp extends StatelessWidget {
   final TitikPantauStorage? titikPantauStorage;
 
   @override
+  State<GeoSenseApp> createState() => _GeoSenseAppState();
+}
+
+class _GeoSenseAppState extends State<GeoSenseApp>
+    with WidgetsBindingObserver {
+  final HazardMonitor _monitor = HazardMonitor.instance;
+
+  @override
+  void initState() {
+    super.initState();
+
+    WidgetsBinding.instance.addObserver(this);
+    _monitor.start();
+    _startBackgroundMonitoring();
+  }
+
+  Future<void> _startBackgroundMonitoring() async {
+    await HazardNotifier.instance.requestPermissionsOnce();
+    await BackgroundMonitor.start();
+    BackgroundMonitor.setUiForeground(true);
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    switch (state) {
+      case AppLifecycleState.resumed:
+        BackgroundMonitor.setUiForeground(true);
+        _monitor.start();
+        break;
+
+      case AppLifecycleState.paused:
+      case AppLifecycleState.hidden:
+      case AppLifecycleState.detached:
+        BackgroundMonitor.setUiForeground(false);
+        _monitor.stop();
+        break;
+
+      case AppLifecycleState.inactive:
+        break;
+    }
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    _monitor.stop();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
     return MaterialApp(
+      navigatorKey: appNavigatorKey,
       title: 'GeoSense Korelasi',
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
@@ -42,13 +119,7 @@ class GeoSenseApp extends StatelessWidget {
         fontFamily: 'Inter',
         visualDensity: VisualDensity.adaptivePlatformDensity,
       ),
-      home: AppShell(
-        api: api,
-        panduanRepository: panduanRepository,
-        titikKumpulApi: titikKumpulApi,
-        locationService: locationService,
-        titikPantauStorage: titikPantauStorage,
-      ),
+      home: const MainShell(),
     );
   }
 }
