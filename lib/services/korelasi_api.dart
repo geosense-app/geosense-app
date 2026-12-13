@@ -10,10 +10,9 @@ const String apiBaseUrl = String.fromEnvironment(
 );
 
 class KorelasiApi {
-  KorelasiApi({http.Client? client, String baseUrl = apiBaseUrl})
+  KorelasiApi({http.Client? client, this._baseUrl = apiBaseUrl})
     : _client = client ?? http.Client(),
-      _ownsClient = client == null,
-      _baseUrl = baseUrl;
+      _ownsClient = client == null;
 
   final http.Client _client;
   final bool _ownsClient;

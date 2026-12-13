@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'screens/panduan_screen.dart';
 import 'screens/korelasi_screen.dart';
