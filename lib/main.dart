@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import 'app_shell.dart';
+import 'screens/splash_screen.dart';
 import 'services/korelasi_api.dart';
 import 'services/location_service.dart';
 import 'services/panduan_repository.dart';
@@ -42,12 +43,14 @@ class GeoSenseApp extends StatelessWidget {
         fontFamily: 'Inter',
         visualDensity: VisualDensity.adaptivePlatformDensity,
       ),
-      home: AppShell(
-        api: api,
-        panduanRepository: panduanRepository,
-        titikKumpulApi: titikKumpulApi,
-        locationService: locationService,
-        titikPantauStorage: titikPantauStorage,
+      home: GeoSenseSplashScreen(
+        homeBuilder: (BuildContext context) => AppShell(
+          api: api,
+          panduanRepository: panduanRepository,
+          titikKumpulApi: titikKumpulApi,
+          locationService: locationService,
+          titikPantauStorage: titikPantauStorage,
+        ),
       ),
     );
   }
