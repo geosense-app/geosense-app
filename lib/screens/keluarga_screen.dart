@@ -7,7 +7,6 @@ import '../services/korelasi_api.dart';
 import '../services/titik_pantau_storage.dart';
 import '../utils/geo_distance.dart';
 import '../utils/official_share_formatter.dart';
-import '../widgets/geosense_header.dart';
 
 typedef ClipboardWriter = Future<void> Function(String text);
 
@@ -303,13 +302,8 @@ class _KeluargaScreenState extends State<KeluargaScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final String subtitle = _metadata != null && _metadata!.sumber.isNotEmpty
-        ? 'Sumber: ${_metadata!.sumber}'
-        : 'Sumber: MAGMA Indonesia, PVMBG';
-
     return Column(
       children: [
-        GeoSenseHeader(subtitle: subtitle),
         Expanded(
           child: RefreshIndicator(
             color: _maroon,

@@ -8,8 +8,8 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
-import 'package:new_app/main.dart';
-import 'package:new_app/pages/radar/main.dart';
+import 'package:geosense_korelasi/main.dart';
+import 'package:geosense_korelasi/pages/radar/main.dart';
 
 void main() {
   testWidgets('Counter increments smoke test', (WidgetTester tester) async {

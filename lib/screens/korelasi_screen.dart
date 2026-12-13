@@ -5,7 +5,6 @@ import 'package:url_launcher/url_launcher.dart';
 import '../models/korelasi_response.dart';
 import '../services/korelasi_api.dart';
 import '../services/location_service.dart';
-import '../widgets/geosense_header.dart';
 import '../widgets/kartu_curah_hujan.dart';
 import '../widgets/kartu_gempa.dart';
 
@@ -235,9 +234,6 @@ class _KorelasiScreenState extends State<KorelasiScreen>
   Widget build(BuildContext context) {
     return Column(
       children: [
-        GeoSenseHeader(
-          subtitle: 'Sumber: ${_metadata?.sumber ?? _defaultSource}',
-        ),
         Expanded(child: _buildContent()),
       ],
     );

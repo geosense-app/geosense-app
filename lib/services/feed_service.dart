@@ -2,9 +2,9 @@ import 'dart:async';
 import 'dart:convert';
 
 import 'package:http/http.dart' as http;
-import 'package:new_app/config/api_config.dart';
-import 'package:new_app/models/feed_category.dart';
-import 'package:new_app/models/feed_item.dart';
+import 'package:geosense_korelasi/config/api_config.dart';
+import 'package:geosense_korelasi/models/feed_category.dart';
+import 'package:geosense_korelasi/models/feed_item.dart';
 
 class FeedServiceException implements Exception {
   final String message;

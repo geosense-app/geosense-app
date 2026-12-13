@@ -3,11 +3,11 @@ import 'dart:ui';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter_background_service/flutter_background_service.dart';
-import 'package:new_app/services/geohazard_service.dart';
-import 'package:new_app/services/hazard_notifier.dart';
-import 'package:new_app/services/hazard_seen_store.dart';
-import 'package:new_app/services/location_provider.dart';
-import 'package:new_app/state/offline_mode.dart';
+import 'package:geosense_korelasi/services/geohazard_service.dart';
+import 'package:geosense_korelasi/services/hazard_notifier.dart';
+import 'package:geosense_korelasi/services/hazard_seen_store.dart';
+import 'package:geosense_korelasi/services/location_provider.dart';
+import 'package:geosense_korelasi/state/offline_mode.dart';
 
 /// Pemantauan saat aplikasi di background / ditutup (Android saja):
 /// foreground service + polling ke backend + notifikasi lokal. Tanpa FCM.

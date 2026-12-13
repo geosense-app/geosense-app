@@ -1,4 +1,4 @@
-import 'package:new_app/models/feed_category.dart';
+import 'package:geosense_korelasi/models/feed_category.dart';
 
 class FeedItem {
   const FeedItem({

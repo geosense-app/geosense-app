@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:new_app/components/feed/feed_styles.dart';
-import 'package:new_app/components/feed/wave_background.dart';
+import 'package:geosense_korelasi/components/feed/feed_styles.dart';
+import 'package:geosense_korelasi/components/feed/wave_background.dart';
 
 /// Kartu dasar halaman Feed: sudut membulat, border tipis, bayangan lembut.
 class FeedSurface extends StatelessWidget {

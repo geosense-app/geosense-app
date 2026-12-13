@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:new_app/pages/guard_alert/disaster_alert_page.dart';
+import 'package:geosense_korelasi/pages/guard_alert/disaster_alert_page.dart';
 
 /// Navigator global agar Guard Alert bisa dibuka dari mana saja
 /// (tombol navbar, kejadian baru, atau ketukan notifikasi).

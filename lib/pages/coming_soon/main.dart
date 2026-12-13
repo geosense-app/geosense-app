@@ -1,5 +1,5 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:new_app/components/bar/upper_navbar.dart';
+import 'package:geosense_korelasi/components/bar/upper_navbar.dart';
 
 /// Placeholder untuk tab yang belum dibuat (Korelasi, Panduan, Keluarga).
 class ComingSoonPage extends StatelessWidget {

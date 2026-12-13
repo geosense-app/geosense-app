@@ -1,5 +1,5 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:new_app/components/feed/feed_styles.dart';
+import 'package:geosense_korelasi/components/feed/feed_styles.dart';
 
 /// Chip tanggal. Jika [onTap] diisi, chip bisa diketuk (untuk membuka date picker).
 class DateChip extends StatelessWidget {

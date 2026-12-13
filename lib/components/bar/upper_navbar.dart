@@ -1,8 +1,8 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:new_app/navigation/alert_navigator.dart';
-import 'package:new_app/state/hazard_monitor.dart';
-import 'package:new_app/state/offline_mode.dart';
-import 'package:new_app/services/background_monitor.dart';
+import 'package:geosense_korelasi/navigation/alert_navigator.dart';
+import 'package:geosense_korelasi/state/hazard_monitor.dart';
+import 'package:geosense_korelasi/state/offline_mode.dart';
+import 'package:geosense_korelasi/services/background_monitor.dart';
 
 class UpperNavbar extends StatelessWidget implements PreferredSizeWidget {
   const UpperNavbar({super.key});

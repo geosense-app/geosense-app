@@ -2,14 +2,14 @@ import 'dart:async';
 
 import 'package:flutter/foundation.dart';
 import 'package:latlong2/latlong.dart';
-import 'package:new_app/models/disaster_alert.dart';
-import 'package:new_app/models/geohazard_models.dart';
-import 'package:new_app/models/hazard_guidance.dart';
-import 'package:new_app/services/geohazard_service.dart';
-import 'package:new_app/services/offline_snapshot_store.dart';
-import 'package:new_app/services/hazard_seen_store.dart';
-import 'package:new_app/services/location_provider.dart';
-import 'package:new_app/state/offline_mode.dart';
+import 'package:geosense_korelasi/models/disaster_alert.dart';
+import 'package:geosense_korelasi/models/geohazard_models.dart';
+import 'package:geosense_korelasi/models/hazard_guidance.dart';
+import 'package:geosense_korelasi/services/geohazard_service.dart';
+import 'package:geosense_korelasi/services/offline_snapshot_store.dart';
+import 'package:geosense_korelasi/services/hazard_seen_store.dart';
+import 'package:geosense_korelasi/services/location_provider.dart';
+import 'package:geosense_korelasi/state/offline_mode.dart';
 
 /// Sumber kebenaran tunggal untuk data bencana di sisi UI: polling ke backend,
 /// state peta/kartu Radar, tombol Guard Alert, dan pilihan posisi gempa.

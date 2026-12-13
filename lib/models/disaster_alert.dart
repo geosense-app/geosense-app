@@ -1,5 +1,5 @@
-import 'package:new_app/models/geohazard_models.dart';
-import 'package:new_app/models/hazard_guidance.dart';
+import 'package:geosense_korelasi/models/geohazard_models.dart';
+import 'package:geosense_korelasi/models/hazard_guidance.dart';
 
 /// Isi satu halaman Guard Alert.
 class DisasterAlert {

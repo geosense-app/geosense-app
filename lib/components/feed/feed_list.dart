@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:new_app/components/feed/feed_card.dart';
-import 'package:new_app/models/feed_item.dart';
+import 'package:geosense_korelasi/components/feed/feed_card.dart';
+import 'package:geosense_korelasi/models/feed_item.dart';
 
 /// Daftar kartu feed sebagai sliver (dipakai di dalam CustomScrollView
 /// supaya infinite scroll tetap lazy dan header ikut ter-scroll).

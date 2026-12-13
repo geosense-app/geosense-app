@@ -1,8 +1,8 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:new_app/components/radar/interactive_safety_map.dart';
-import 'package:new_app/components/radar/quake_zone_overlay.dart';
-import 'package:new_app/models/hazard_guidance.dart';
-import 'package:new_app/state/hazard_monitor.dart';
+import 'package:geosense_korelasi/components/radar/interactive_safety_map.dart';
+import 'package:geosense_korelasi/components/radar/quake_zone_overlay.dart';
+import 'package:geosense_korelasi/models/hazard_guidance.dart';
+import 'package:geosense_korelasi/state/hazard_monitor.dart';
 
 /// Kartu peta + "Respons Utama" + instruksi untuk satu konteks:
 /// 0 = gempa (termasuk tsunami), 1 = gunung api, 2 = gerakan tanah.

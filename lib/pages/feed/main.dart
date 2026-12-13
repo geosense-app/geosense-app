@@ -1,11 +1,11 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:new_app/components/bar/upper_navbar.dart';
-import 'package:new_app/components/feed/feed_header_card.dart';
-import 'package:new_app/components/feed/feed_list.dart';
-import 'package:new_app/components/feed/feed_status_views.dart';
-import 'package:new_app/models/feed_category.dart';
-import 'package:new_app/models/feed_item.dart';
-import 'package:new_app/services/feed_service.dart';
+import 'package:geosense_korelasi/components/bar/upper_navbar.dart';
+import 'package:geosense_korelasi/components/feed/feed_header_card.dart';
+import 'package:geosense_korelasi/components/feed/feed_list.dart';
+import 'package:geosense_korelasi/components/feed/feed_status_views.dart';
+import 'package:geosense_korelasi/models/feed_category.dart';
+import 'package:geosense_korelasi/models/feed_item.dart';
+import 'package:geosense_korelasi/services/feed_service.dart';
 
 class Feed extends StatefulWidget {
   const Feed({super.key});

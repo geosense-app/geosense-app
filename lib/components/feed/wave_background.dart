@@ -1,5 +1,5 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:new_app/components/feed/feed_styles.dart';
+import 'package:geosense_korelasi/components/feed/feed_styles.dart';
 
 /// Dekorasi kartu: garis gelombang tipis + panel tint di sisi kanan.
 class WaveBackground extends StatelessWidget {

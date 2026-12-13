@@ -1,8 +1,8 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:new_app/components/radar/context_config.dart';
-import 'package:new_app/components/radar/context_hero_card.dart';
-import 'package:new_app/components/radar/context_tile.dart';
-import 'package:new_app/state/hazard_monitor.dart';
+import 'package:geosense_korelasi/components/radar/context_config.dart';
+import 'package:geosense_korelasi/components/radar/context_hero_card.dart';
+import 'package:geosense_korelasi/components/radar/context_tile.dart';
+import 'package:geosense_korelasi/state/hazard_monitor.dart';
 
 /// Bagian atas halaman Radar: kartu hero hitam + tiga tombol konteks.
 ///

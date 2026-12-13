@@ -1,9 +1,9 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:new_app/components/bar/upper_navbar.dart';
-import 'package:new_app/components/radar/context_selection.dart';
-import 'package:new_app/components/radar/conditions_action.dart';
-import 'package:new_app/components/radar/hazard_info_card.dart';
-import 'package:new_app/navigation/alert_navigator.dart';
+import 'package:geosense_korelasi/components/bar/upper_navbar.dart';
+import 'package:geosense_korelasi/components/radar/context_selection.dart';
+import 'package:geosense_korelasi/components/radar/conditions_action.dart';
+import 'package:geosense_korelasi/components/radar/hazard_info_card.dart';
+import 'package:geosense_korelasi/navigation/alert_navigator.dart';
 
 class Radar extends StatefulWidget {
   const Radar({super.key});

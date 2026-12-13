@@ -6,7 +6,6 @@ import '../services/location_service.dart';
 import '../services/panduan_repository.dart';
 import '../services/titik_kumpul_api.dart';
 import '../widgets/attribution_footer.dart';
-import '../widgets/geosense_header.dart';
 
 // Displays only the bundled, source-attributed guide content and OSM results.
 class PanduanScreen extends StatefulWidget {
@@ -132,7 +131,6 @@ class _PanduanScreenState extends State<PanduanScreen> {
     return SafeArea(
       child: Column(
         children: [
-          const GeoSenseHeader(subtitle: 'Panduan berbasis sumber'),
           Expanded(
             child: !widget.active
                 ? const SizedBox.shrink()

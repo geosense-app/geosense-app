@@ -1,5 +1,5 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:new_app/components/radar/context_config.dart';
+import 'package:geosense_korelasi/components/radar/context_config.dart';
 
 /// Bagian hitam: judul kecil, headline, deskripsi, tombol aksi, dan maskot.
 /// Latar memakai [ContextAssets.background].

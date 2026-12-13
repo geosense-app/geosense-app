@@ -3,9 +3,9 @@ import 'dart:convert';
 
 import 'package:http/http.dart' as http;
 import 'package:latlong2/latlong.dart';
-import 'package:new_app/config/api_config.dart';
-import 'package:new_app/models/geohazard_models.dart';
-import 'package:new_app/services/offline_snapshot_store.dart';
+import 'package:geosense_korelasi/config/api_config.dart';
+import 'package:geosense_korelasi/models/geohazard_models.dart';
+import 'package:geosense_korelasi/services/offline_snapshot_store.dart';
 
 class GeohazardException implements Exception {
   final String message;

@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:new_app/models/disaster_alert.dart';
-import 'package:new_app/models/geohazard_models.dart';
-import 'package:new_app/state/hazard_monitor.dart';
+import 'package:geosense_korelasi/models/disaster_alert.dart';
+import 'package:geosense_korelasi/models/geohazard_models.dart';
+import 'package:geosense_korelasi/state/hazard_monitor.dart';
 
 /// Halaman Guard Alert. Seluruh isi dibaca langsung dari [HazardMonitor]
 /// (tanpa request tambahan ke backend) dan ikut berubah saat polling berikutnya.

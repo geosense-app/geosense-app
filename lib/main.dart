@@ -119,7 +119,13 @@ class _GeoSenseAppState extends State<GeoSenseApp>
         fontFamily: 'Inter',
         visualDensity: VisualDensity.adaptivePlatformDensity,
       ),
-      home: const MainShell(),
+      home: MainShell(
+        api: widget.api,
+        panduanRepository: widget.panduanRepository,
+        titikKumpulApi: widget.titikKumpulApi,
+        locationService: widget.locationService,
+        titikPantauStorage: widget.titikPantauStorage,
+      ),
     );
   }
 }

@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:new_app/models/geohazard_models.dart';
-import 'package:new_app/models/hazard_guidance.dart' show volcanoStatusName;
-import 'package:new_app/state/hazard_monitor.dart';
+import 'package:geosense_korelasi/models/geohazard_models.dart';
+import 'package:geosense_korelasi/models/hazard_guidance.dart' show volcanoStatusName;
+import 'package:geosense_korelasi/state/hazard_monitor.dart';
 
 /// Kartu "DATA RESMI PVMBG" untuk halaman Radar (dipasang di bawah ConditionsAction).
 ///

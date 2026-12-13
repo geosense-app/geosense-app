@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:new_app/models/geohazard_models.dart';
-import 'package:new_app/models/hazard_guidance.dart';
+import 'package:geosense_korelasi/models/geohazard_models.dart';
+import 'package:geosense_korelasi/models/hazard_guidance.dart';
 
 /// Path aset. Daftarkan folder ini di pubspec.yaml (lihat catatan di bawah).
 class ContextAssets {

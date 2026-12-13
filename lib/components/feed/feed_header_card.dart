@@ -1,9 +1,9 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:new_app/components/feed/category_filter_bar.dart';
-import 'package:new_app/components/feed/date_chip.dart';
-import 'package:new_app/components/feed/feed_styles.dart';
-import 'package:new_app/components/feed/feed_surface.dart';
-import 'package:new_app/models/feed_category.dart';
+import 'package:geosense_korelasi/components/feed/category_filter_bar.dart';
+import 'package:geosense_korelasi/components/feed/date_chip.dart';
+import 'package:geosense_korelasi/components/feed/feed_styles.dart';
+import 'package:geosense_korelasi/components/feed/feed_surface.dart';
+import 'package:geosense_korelasi/models/feed_category.dart';
 
 class FeedHeaderCard extends StatelessWidget {
   const FeedHeaderCard({

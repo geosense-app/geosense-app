@@ -1,11 +1,11 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:latlong2/latlong.dart';
-import 'package:new_app/components/radar/map_markers.dart';
-import 'package:new_app/models/hazard_guidance.dart';
-import 'package:new_app/services/location_provider.dart';
-import 'package:new_app/state/hazard_monitor.dart';
-import 'package:new_app/state/offline_mode.dart';
+import 'package:geosense_korelasi/components/radar/map_markers.dart';
+import 'package:geosense_korelasi/models/hazard_guidance.dart';
+import 'package:geosense_korelasi/services/location_provider.dart';
+import 'package:geosense_korelasi/state/hazard_monitor.dart';
+import 'package:geosense_korelasi/state/offline_mode.dart';
 
 /// Peta Radar. Titik kejadian (episenter / gunung api / gerakan tanah) berasal dari
 /// [HazardMonitor] (GET /geohazard/nearby) dan mengikuti konteks yang dipilih.

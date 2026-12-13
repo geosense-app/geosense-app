@@ -1,4 +1,4 @@
-import 'package:new_app/models/geohazard_models.dart';
+import 'package:geosense_korelasi/models/geohazard_models.dart';
 
 /// Radius (km) dari lokasi laporan gerakan tanah yang dianggap "dekat" di UI.
 /// MAGMA tidak memberi radius bahaya untuk gerakan tanah, ini ambang aplikasi; ubah sesuai kebutuhan.

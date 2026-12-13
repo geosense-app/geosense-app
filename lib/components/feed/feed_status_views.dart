@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:new_app/components/feed/feed_styles.dart';
-import 'package:new_app/components/feed/feed_surface.dart';
+import 'package:geosense_korelasi/components/feed/feed_styles.dart';
+import 'package:geosense_korelasi/components/feed/feed_surface.dart';
 
 /// Pesan di tengah (kosong / error) dalam kartu feed.
 class FeedMessageCard extends StatelessWidget {

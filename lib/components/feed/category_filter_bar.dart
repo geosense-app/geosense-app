@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:new_app/components/feed/filter_chip_button.dart';
-import 'package:new_app/models/feed_category.dart';
+import 'package:geosense_korelasi/components/feed/filter_chip_button.dart';
+import 'package:geosense_korelasi/models/feed_category.dart';
 
 class CategoryFilterBar extends StatelessWidget {
   const CategoryFilterBar({

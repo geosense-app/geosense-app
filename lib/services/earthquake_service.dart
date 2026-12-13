@@ -2,8 +2,8 @@ import 'dart:async';
 import 'dart:convert';
 
 import 'package:http/http.dart' as http;
-import 'package:new_app/config/api_config.dart';
-import 'package:new_app/models/earthquake_event.dart';
+import 'package:geosense_korelasi/config/api_config.dart';
+import 'package:geosense_korelasi/models/earthquake_event.dart';
 
 /// Error yang sudah ramah ditampilkan ke pengguna.
 class EarthquakeServiceException implements Exception {
