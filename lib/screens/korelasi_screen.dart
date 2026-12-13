@@ -5,15 +5,21 @@ import 'package:url_launcher/url_launcher.dart';
 import '../models/korelasi_response.dart';
 import '../services/korelasi_api.dart';
 import '../services/location_service.dart';
+import '../widgets/geosense_header.dart';
 import '../widgets/kartu_curah_hujan.dart';
 import '../widgets/kartu_gempa.dart';
 
 class KorelasiScreen extends StatefulWidget {
-  const KorelasiScreen({Key? key, this.api, this.locationService})
-    : super(key: key);
+  const KorelasiScreen({
+    Key? key,
+    this.api,
+    this.locationService,
+    this.onKorelasiLoaded,
+  }) : super(key: key);
 
   final KorelasiApi? api;
   final LocationService? locationService;
+  final ValueChanged<KorelasiResponse>? onKorelasiLoaded;
 
   @override
   State<KorelasiScreen> createState() => _KorelasiScreenState();
@@ -55,7 +61,9 @@ class _KorelasiScreenState extends State<KorelasiScreen>
   @override
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
-    _api.close();
+    if (widget.api == null) {
+      _api.close();
+    }
     super.dispose();
   }
 
@@ -144,6 +152,7 @@ class _KorelasiScreenState extends State<KorelasiScreen>
         }
         _isRainLoading = false;
       });
+      widget.onKorelasiLoaded?.call(loaded);
     } on Exception {
       if (!mounted || requestGeneration != _requestGeneration) return;
       setState(() {
@@ -226,53 +235,11 @@ class _KorelasiScreenState extends State<KorelasiScreen>
   Widget build(BuildContext context) {
     return Column(
       children: [
-        _buildHeader(),
+        GeoSenseHeader(
+          subtitle: 'Sumber: ${_metadata?.sumber ?? _defaultSource}',
+        ),
         Expanded(child: _buildContent()),
       ],
-    );
-  }
-
-  Widget _buildHeader() {
-    return Container(
-      color: Colors.white,
-      padding: const EdgeInsets.fromLTRB(18, 12, 16, 14),
-      child: Row(
-        children: [
-          Image.asset(
-            'assets/images/logo.png',
-            width: 40,
-            height: 40,
-          ),
-          const SizedBox(width: 11),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                const Text(
-                  'GEOSENSE',
-                  style: TextStyle(
-                    color: _ink,
-                    fontSize: 16,
-                    fontWeight: FontWeight.w800,
-                    letterSpacing: 0.2,
-                  ),
-                ),
-                const SizedBox(height: 3),
-                Text(
-                  'Sumber: ${_metadata?.sumber ?? _defaultSource}',
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(
-                    color: Color(0xFF777477),
-                    fontSize: 10,
-                    fontWeight: FontWeight.w500,
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ],
-      ),
     );
   }
 

@@ -1,11 +1,15 @@
 import 'package:material_ui/material_ui.dart';
 
-import 'screens/panduan_screen.dart';
+import 'models/korelasi_response.dart';
+import 'screens/keluarga_screen.dart';
 import 'screens/korelasi_screen.dart';
-import 'services/location_service.dart';
+import 'screens/panduan_screen.dart';
 import 'services/korelasi_api.dart';
+import 'services/location_service.dart';
 import 'services/panduan_repository.dart';
 import 'services/titik_kumpul_api.dart';
+import 'services/titik_pantau_storage.dart';
+import 'widgets/geosense_header.dart';
 
 class AppShell extends StatefulWidget {
   const AppShell({
@@ -14,12 +18,14 @@ class AppShell extends StatefulWidget {
     this.panduanRepository,
     this.titikKumpulApi,
     this.locationService,
+    this.titikPantauStorage,
   }) : super(key: key);
 
   final KorelasiApi? api;
   final PanduanRepository? panduanRepository;
   final TitikKumpulApi? titikKumpulApi;
   final LocationService? locationService;
+  final TitikPantauStorage? titikPantauStorage;
 
   @override
   State<AppShell> createState() => _AppShellState();
@@ -30,6 +36,7 @@ class _AppShellState extends State<AppShell> {
   static const Color _muted = Color(0xFF777477);
 
   int _selectedIndex = 1;
+  KorelasiResponse? _latestKorelasi;
 
   static const List<String> _labels = [
     'Feed',
@@ -60,6 +67,9 @@ class _AppShellState extends State<AppShell> {
               KorelasiScreen(
                 api: widget.api,
                 locationService: widget.locationService,
+                onKorelasiLoaded: (KorelasiResponse loaded) {
+                  setState(() => _latestKorelasi = loaded);
+                },
               ),
               _placeholder(),
               PanduanScreen(
@@ -68,7 +78,15 @@ class _AppShellState extends State<AppShell> {
                 titikKumpulApi: widget.titikKumpulApi,
                 locationService: widget.locationService,
               ),
-              _placeholder(),
+              KeluargaScreen(
+                active: _selectedIndex == 4,
+                api: widget.api,
+                korelasi: _latestKorelasi,
+                onKorelasiLoaded: (KorelasiResponse loaded) {
+                  setState(() => _latestKorelasi = loaded);
+                },
+                storage: widget.titikPantauStorage,
+              ),
             ],
           ),
           expandHeight: true,
@@ -99,15 +117,22 @@ class _AppShellState extends State<AppShell> {
   }
 
   Widget _placeholder() {
-    return const Center(
-      child: Text(
-        'Segera hadir',
-        style: TextStyle(
-          color: Color(0xFF777477),
-          fontSize: 16,
-          fontWeight: FontWeight.w600,
+    return const Column(
+      children: [
+        GeoSenseHeader(),
+        Expanded(
+          child: Center(
+            child: Text(
+              'Segera hadir',
+              style: TextStyle(
+                color: Color(0xFF777477),
+                fontSize: 16,
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+          ),
         ),
-      ),
+      ],
     );
   }
 

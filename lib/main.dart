@@ -5,6 +5,7 @@ import 'services/korelasi_api.dart';
 import 'services/location_service.dart';
 import 'services/panduan_repository.dart';
 import 'services/titik_kumpul_api.dart';
+import 'services/titik_pantau_storage.dart';
 
 void main() {
   runApp(const GeoSenseApp());
@@ -17,12 +18,14 @@ class GeoSenseApp extends StatelessWidget {
     this.panduanRepository,
     this.titikKumpulApi,
     this.locationService,
+    this.titikPantauStorage,
   }) : super(key: key);
 
   final KorelasiApi? api;
   final PanduanRepository? panduanRepository;
   final TitikKumpulApi? titikKumpulApi;
   final LocationService? locationService;
+  final TitikPantauStorage? titikPantauStorage;
 
   @override
   Widget build(BuildContext context) {
@@ -44,6 +47,7 @@ class GeoSenseApp extends StatelessWidget {
         panduanRepository: panduanRepository,
         titikKumpulApi: titikKumpulApi,
         locationService: locationService,
+        titikPantauStorage: titikPantauStorage,
       ),
     );
   }

@@ -6,6 +6,7 @@ import '../services/location_service.dart';
 import '../services/panduan_repository.dart';
 import '../services/titik_kumpul_api.dart';
 import '../widgets/attribution_footer.dart';
+import '../widgets/geosense_header.dart';
 
 // Displays only the bundled, source-attributed guide content and OSM results.
 class PanduanScreen extends StatefulWidget {
@@ -96,8 +97,8 @@ class _PanduanScreenState extends State<PanduanScreen> {
     });
 
     try {
-      final UserCoordinates? coordinates =
-          await _locationService.currentCoordinates();
+      final UserCoordinates? coordinates = await _locationService
+          .currentCoordinates();
       if (!mounted) return;
       if (coordinates == null) {
         setState(() => _locationUnavailable = true);
@@ -131,71 +132,20 @@ class _PanduanScreenState extends State<PanduanScreen> {
     return SafeArea(
       child: Column(
         children: [
-          _buildHeader(),
+          const GeoSenseHeader(subtitle: 'Panduan berbasis sumber'),
           Expanded(
             child: !widget.active
                 ? const SizedBox.shrink()
                 : _guideLoading
-                    ? const Center(
-                        child: Text(
-                          'Memuat panduan...',
-                          style: TextStyle(
-                            color: Color(0xFF5F595B),
-                            fontSize: 13,
-                          ),
-                        ),
-                      )
-                    : _guideError != null
-                        ? _buildGuideError()
-                        : _buildGuideContent(),
-          ),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildHeader() {
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(18, 12, 18, 8),
-      child: Row(
-        children: [
-          Container(
-            width: 40,
-            height: 40,
-            decoration: BoxDecoration(
-              color: const Color(0xFF701E2A),
-              borderRadius: BorderRadius.circular(13),
-            ),
-            child: const Icon(
-              Icons.menu_book_rounded,
-              color: Colors.white,
-              size: 22,
-            ),
-          ),
-          const SizedBox(width: 11),
-          const Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  'GEOSENSE',
-                  style: TextStyle(
-                    color: Color(0xFF21191B),
-                    fontSize: 14,
-                    fontWeight: FontWeight.w900,
-                    letterSpacing: 0.8,
-                  ),
-                ),
-                SizedBox(height: 2),
-                Text(
-                  'Panduan berbasis sumber',
-                  style: TextStyle(
-                    color: Color(0xFF706A6C),
-                    fontSize: 11,
-                  ),
-                ),
-              ],
-            ),
+                ? const Center(
+                    child: Text(
+                      'Memuat panduan...',
+                      style: TextStyle(color: Color(0xFF5F595B), fontSize: 13),
+                    ),
+                  )
+                : _guideError != null
+                ? _buildGuideError()
+                : _buildGuideContent(),
           ),
         ],
       ),
@@ -218,10 +168,7 @@ class _PanduanScreenState extends State<PanduanScreen> {
             Text(
               _guideError!,
               textAlign: TextAlign.center,
-              style: const TextStyle(
-                color: Color(0xFF352D2F),
-                fontSize: 14,
-              ),
+              style: const TextStyle(color: Color(0xFF352D2F), fontSize: 14),
             ),
             const SizedBox(height: 14),
             SizedBox(
@@ -241,8 +188,9 @@ class _PanduanScreenState extends State<PanduanScreen> {
     final PanduanSkenario scenario = _selectedScenario!;
     return LayoutBuilder(
       builder: (BuildContext context, BoxConstraints constraints) {
-        final double contentWidth =
-            constraints.maxWidth > 600 ? 430 : constraints.maxWidth;
+        final double contentWidth = constraints.maxWidth > 600
+            ? 430
+            : constraints.maxWidth;
         return Align(
           alignment: Alignment.topCenter,
           child: SizedBox(
@@ -357,8 +305,9 @@ class _PanduanScreenState extends State<PanduanScreen> {
                       softWrap: true,
                       overflow: TextOverflow.ellipsis,
                       style: TextStyle(
-                        color:
-                            selected ? Colors.white : const Color(0xFF332B2D),
+                        color: selected
+                            ? Colors.white
+                            : const Color(0xFF332B2D),
                         fontSize: 11,
                         fontWeight: FontWeight.w700,
                       ),
@@ -519,19 +468,14 @@ class _PanduanScreenState extends State<PanduanScreen> {
           const SizedBox(height: 5),
           const Text(
             'Menurut OpenStreetMap, verifikasi di lokasi',
-            style: TextStyle(
-              color: Color(0xFF5F595B),
-              fontSize: 11,
-            ),
+            style: TextStyle(color: Color(0xFF5F595B), fontSize: 11),
           ),
           const SizedBox(height: 12),
           if (_locationLoading)
             const Center(
               child: Padding(
                 padding: EdgeInsets.all(8),
-                child: CircularProgressIndicator(
-                  color: Color(0xFF701E2A),
-                ),
+                child: CircularProgressIndicator(color: Color(0xFF701E2A)),
               ),
             )
           else if (_locationUnavailable)
@@ -577,18 +521,15 @@ class _PanduanScreenState extends State<PanduanScreen> {
             child: OutlinedButton.icon(
               onPressed: _locationLoading ? null : _findAssemblyPoints,
               icon: const Icon(Icons.location_searching_rounded, size: 18),
-              label: Text(_nearbySearchCompleted
-                  ? 'Perbarui lokasi'
-                  : 'Cari di sekitar'),
+              label: Text(
+                _nearbySearchCompleted ? 'Perbarui lokasi' : 'Cari di sekitar',
+              ),
             ),
           ),
           const SizedBox(height: 9),
           const Text(
             '© OpenStreetMap contributors (ODbL)',
-            style: TextStyle(
-              color: Color(0xFF706A6C),
-              fontSize: 10,
-            ),
+            style: TextStyle(color: Color(0xFF706A6C), fontSize: 10),
           ),
         ],
       ),
@@ -605,11 +546,7 @@ class _PanduanScreenState extends State<PanduanScreen> {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Icon(
-            Icons.place_outlined,
-            color: Color(0xFF701E2A),
-            size: 20,
-          ),
+          const Icon(Icons.place_outlined, color: Color(0xFF701E2A), size: 20),
           const SizedBox(width: 8),
           Expanded(
             child: Column(
