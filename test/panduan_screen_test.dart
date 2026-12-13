@@ -1,7 +1,7 @@
 // Covers offline guide validation, the OSM empty state, and distance math.
 import 'dart:convert';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:geosense_korelasi/main.dart';
 import 'package:geosense_korelasi/models/panduan.dart';
