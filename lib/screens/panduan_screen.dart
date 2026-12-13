@@ -541,6 +541,7 @@ class _PanduanScreenState extends State<PanduanScreen> {
     final double? distance = coordinates == null
         ? null
         : point.distanceFrom(coordinates.latitude, coordinates.longitude);
+
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 7),
       child: Row(
@@ -553,9 +554,9 @@ class _PanduanScreenState extends State<PanduanScreen> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  point.nama?.isNotEmpty == true
-                      ? point.nama!
-                      : 'Nama tidak tercatat',
+                  point.nama?.trim().isNotEmpty == true
+                      ? point.nama!.trim()
+                      : 'Titik kumpul tanpa nama',
                   softWrap: true,
                   style: const TextStyle(
                     color: Color(0xFF30292B),
@@ -563,8 +564,8 @@ class _PanduanScreenState extends State<PanduanScreen> {
                     fontWeight: FontWeight.w700,
                   ),
                 ),
-                if (distance != null) ...[
-                  const SizedBox(height: 3),
+                const SizedBox(height: 3),
+                if (distance != null)
                   Text(
                     distance < 1000
                         ? '${distance.round()} m'
@@ -574,7 +575,14 @@ class _PanduanScreenState extends State<PanduanScreen> {
                       fontSize: 11,
                     ),
                   ),
-                ],
+                const SizedBox(height: 2),
+                Text(
+                  'ID OSM: ${point.id}',
+                  style: const TextStyle(
+                    color: Color(0xFF817A7C),
+                    fontSize: 10,
+                  ),
+                ),
               ],
             ),
           ),
